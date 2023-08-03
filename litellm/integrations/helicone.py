@@ -30,9 +30,10 @@ class HeliconeLogger:
 
         return claude_provider_request, claude_response_obj
         
-    def log_success(self, model, messages, response_obj, start_time, end_time):
+    def log_success(self, model, messages, response_obj, start_time, end_time, print_verbose):
         # Method definition
         try:
+            print_verbose(f"Helicone Logging - Enters logging function for model {model}")
             model = model if any(accepted_model in model for accepted_model in self.helicone_model_list) else "gpt-3.5-turbo"
             provider_request = {"model": model, "messages": messages}
 
@@ -61,10 +62,12 @@ class HeliconeLogger:
                 "timing": {"startTime": {"seconds": start_time_seconds, "milliseconds": start_time_milliseconds}, "endTime": {"seconds": end_time_seconds, "milliseconds": end_time_milliseconds}} # {"seconds": .., "milliseconds": ..}
             }
             response = requests.post(url, headers=headers, json=data)
-            # if response.status_code == 200:
-            #     print("Success!")
-            # else:
-            #     print("Request was not successful. Status Code:", response.status_code)
+            if response.status_code == 200:
+                print_verbose("Helicone Logging - Success!")
+            else:
+                print_verbose(f"Helicone Logging - Error Request was not successful. Status Code: {response.status_code}")
+                print_verbose(f"Helicone Logging - Error {response.text}")
         except:
             # traceback.print_exc()
+            print_verbose(f"Helicone Logging Error - {traceback.format_exc()}")
             pass
