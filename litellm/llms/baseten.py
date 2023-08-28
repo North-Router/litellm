@@ -62,7 +62,7 @@ class BasetenLLM:
         data = {
             "prompt": prompt,
             # "instruction": prompt, # some baseten models require the prompt to be passed in via the 'instruction' kwarg
-            # **optional_params,
+            **optional_params,
         }
 
         ## LOGGING
