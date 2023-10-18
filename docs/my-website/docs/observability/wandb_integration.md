@@ -17,15 +17,13 @@ pip install wandb litellm
 ```
 
 ## Quick Start
-Use just 2 lines of code, to instantly log your responses **across all providers** with Langfuse
+Use just 2 lines of code, to instantly log your responses **across all providers** with Weights & Biases
 
-
-Get your Langfuse API Keys from https://cloud.langfuse.com/
 ```python
 litellm.success_callback = ["wandb"]
 ```
 ```python
-# pip install langfuse 
+# pip install wandb 
 import litellm
 import os
 
@@ -33,7 +31,7 @@ os.environ["WANDB_API_KEY"] = ""
 # LLM API Keys
 os.environ['OPENAI_API_KEY']=""
 
-# set langfuse as a callback, litellm will send the data to langfuse
+# set wandb as a callback, litellm will send the data to Weights & Biases
 litellm.success_callback = ["wandb"] 
  
 # openai call
