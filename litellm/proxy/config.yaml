@@ -1,15 +1,22 @@
 model_list:
-  - model_name: zephyr-alpha
-    litellm_params: # params for litellm.completion() - https://docs.litellm.ai/docs/completion/input#input---request-body
-      model: huggingface/HuggingFaceH4/zephyr-7b-alpha
-      api_base: http://0.0.0.0:8001
-  - model_name: zephyr-beta
+  - model_name: gpt-4
     litellm_params:
-      model: huggingface/HuggingFaceH4/zephyr-7b-beta
-      api_base: https://<my-hosted-endpoint>
-  - model_name: deepseek-coder:latest
+      model: azure/chatgpt-v-2
+      api_base: https://openai-gpt-4-test-v-1.openai.azure.com/
+      api_version: "2023-05-15"
+      api_key: 
+  - model_name: gpt-4
     litellm_params:
-      model: ollama/deepseek-coder:latest
+      model: azure/gpt-4
+      api_key: 
+      api_base: https://openai-gpt-4-test-v-2.openai.azure.com/
+  - model_name: gpt-4
+    litellm_params:
+      model: azure/gpt-4
+      api_key: 
+      api_base: https://openai-gpt-4-test-v-2.openai.azure.com/
+
+
 
 litellm_settings:
   drop_params: True
