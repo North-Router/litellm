@@ -3,9 +3,13 @@ import TabItem from '@theme/TabItem';
 
 # 🛡️ [Beta] Guardrails
 
-Setup Prompt Injection Detection, Secret Detection on LiteLLM Proxy
+Setup Prompt Injection Detection, Secret Detection using 
 
-## Quick Start
+- Aporia AI
+- Lakera AI 
+- In Memory Prompt Injection Detection
+
+## Aporia AI
 
 ### 1. Setup guardrails on litellm proxy config.yaml
 
