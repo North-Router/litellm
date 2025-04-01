@@ -1,9 +1,6 @@
 model_list:
-  - model_name: gpt-4o
+  - model_name: fake-openai-endpoint
     litellm_params:
-      model: openai/gpt-4o
-      api_key: sk-xxxxxxx
-
-general_settings:
-    service_account_settings: 
-        enforced_params: ["user"] # this means the "user" param is enforced for all requests made through any service account keys
+      model: openai/fake
+      api_key: fake-key
+      api_base: https://exampleopenaiendpoint-production.up.railway.app/
