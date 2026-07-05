@@ -646,18 +646,15 @@ class PrismaManager:
                 if use_migrate:
                     try:
                         from litellm_proxy_extras.utils import ProxyExtrasDBManager
-                    except ImportError as e:
-                        verbose_proxy_logger.error(f"\033[1;31mLiteLLM: Failed to import proxy extras. Got {e}\033[0m")
-                        return False
-
-                    prisma_dir = PrismaManager._get_prisma_dir()
-
-                    return ProxyExtrasDBManager.setup_database(
-                        use_migrate=use_migrate,
-                        use_v2_resolver=use_v2_resolver,
-                    )
-                else:
-                    # Use prisma db push with increased timeout
+                        prisma_dir = PrismaManager._get_prisma_dir()
+                        return ProxyExtrasDBManager.setup_database(
+                            use_migrate=use_migrate,
+                            use_v2_resolver=use_v2_resolver,
+                        )
+                    except ImportError:
+                        use_migrate = False
+                
+                if not use_migrate:
                     subprocess.run(
                         [
                             "prisma",
